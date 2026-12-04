@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerte et protection · Tableau</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tableau">
+<div id="scene">
+  <div id="fond"></div>
+  <div id="voile-fond"></div>
+
+  <!-- la barre : progression de la salle, puis vie du boss -->
+  <div id="hud" hidden>
+    <div id="jauge">
+      <div id="jauge-label">Progression de la salle</div>
+      <div id="jauge-barre"><div id="jauge-remplie"></div><div id="jauge-gain"></div></div>
+      <div id="jauge-valeur"></div>
+    </div>
+    <div id="joueurs-compte"></div>
+  </div>
+
+  <!-- le boss : le feu -->
+  <div id="boss-zone" hidden>
+    <div id="braises"></div>
+    <div id="boss">
+      <svg id="boss-corps" viewBox="0 0 300 360" aria-label="Le feu, le Gros Bessillon">
+        <g class="flamme f3"><path d="M150 10 C170 60 205 70 215 40 C250 100 280 160 270 230 C260 310 210 350 150 350 C90 350 40 310 30 230 C22 170 50 120 85 90 C88 120 100 135 115 140 C110 90 125 50 150 10 Z" fill="#B3261E"/></g>
+        <g class="flamme f2"><path d="M150 80 C165 120 200 130 205 110 C235 160 245 200 238 245 C230 300 195 330 150 330 C105 330 70 300 62 245 C56 205 75 170 100 150 C102 175 115 185 128 188 C125 150 135 115 150 80 Z" fill="#E8601C"/></g>
+        <g class="flamme f1"><path d="M150 160 C165 190 195 205 200 240 C205 285 180 315 150 315 C120 315 95 285 100 240 C104 210 125 200 135 175 C140 190 145 175 150 160 Z" fill="#F6A21A"/></g>
+        <g class="visage">
+          <ellipse cx="124" cy="240" rx="13" ry="15" fill="#FFF6E0"/><ellipse cx="176" cy="240" rx="13" ry="15" fill="#FFF6E0"/>
+          <circle class="pupille" cx="127" cy="244" r="6" fill="#2B1A12"/><circle class="pupille" cx="173" cy="244" r="6" fill="#2B1A12"/>
+          <path d="M102 216 L142 230" stroke="#2B1A12" stroke-width="7" stroke-linecap="round"/>
+          <path d="M198 216 L158 230" stroke="#2B1A12" stroke-width="7" stroke-linecap="round"/>
+          <path class="bouche" d="M126 286 Q150 270 174 286" stroke="#2B1A12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div id="degats"></div>
+    </div>
+    <div id="fumees"></div>
+  </div>
+
+  <div id="contenu"></div>
+  <div id="notes" hidden></div>
+  <div id="aide">Espace : suite · ← : retour · N : notes · M : son · F : plein écran · D : démo</div>
+  <div id="erreur" hidden></div>
+</div>
+
+<script src="config-firebase.js"></script>
+<script src="contenu.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="net.js"></script>
+<script src="sons.js"></script>
+<script src="tableau.js"></script>
+</body>
+</html>
