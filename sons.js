@@ -1,10 +1,14 @@
 // Les sons du jeu, fabriqués dans le navigateur (aucun fichier audio).
 // Le navigateur n'autorise le son qu'après une première touche ou un premier clic : Sons.debloquer().
 const Sons = (() => {
-  let ctx = null, muet = false, maitre = null;
+  let ctx = null, muet = false, maitre = null, tonFR = null;
 
   function debloquer() {
-    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); maitre = ctx.createGain(); maitre.gain.value = 0.6; maitre.connect(ctx.destination); }
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); maitre = ctx.createGain(); maitre.gain.value = 0.6; maitre.connect(ctx.destination);
+      // le vrai signal d'alerte (853 + 960 Hz), chargé une fois ; s'il manque, on garde le son fabriqué
+      fetch('sons/fr-alert.mp3').then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((buf) => { tonFR = buf; }).catch(() => {});
+    }
     if (ctx.state === 'suspended') ctx.resume();
   }
   const pret = () => ctx && !muet;
@@ -36,9 +40,10 @@ const Sons = (() => {
     debloquer,
     basculerMuet() { muet = !muet; return muet; },
     get muet() { return muet; },
-    // l'alerte sur les téléphones : deux tons mêlés, stridents, par impulsions
+    // l'alerte sur les téléphones : le vrai signal si le fichier est chargé, sinon deux tons mêlés par impulsions
     alerte() {
       if (!pret()) return;
+      if (tonFR) { const s = ctx.createBufferSource(); s.buffer = tonFR; s.connect(maitre); s.start(); return; }
       for (let i = 0; i < 8; i++) { const t = i * 0.5; note('square', 853, t, 0.4, 0.12); note('square', 960, t, 0.4, 0.12); }
     },
     tic() { if (pret()) note('square', 1200, 0, 0.05, 0.08); },
