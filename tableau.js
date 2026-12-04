@@ -109,7 +109,7 @@
       const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
       contenu.innerHTML = `<div class="accueil">
         <div class="titres">
-          <div class="surtitre">PRÉVENTION ET SECOURS CIVIQUES · PSC</div>
+          <div class="surtitre">PREMIERS SECOURS CITOYEN · PSC</div>
           <h1>Alerte et protection<br>des populations</h1>
           <p class="sous">Une histoire. La vôtre. Ici, à Brignoles.</p>
         </div>
