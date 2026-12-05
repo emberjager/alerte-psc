@@ -22,14 +22,14 @@ window.CONTENU = {
   },
   {
    "ep": 3,
-   "titre": "Sur la route",
-   "image": "route.jpg",
+   "titre": "Vers le point de rassemblement",
+   "image": "route-rassemblement.jpg",
    "lignes": [
-    "Vous évacuez en voiture.",
-    "La fumée traverse la route.",
+    "Vous rejoignez le point de rassemblement des sinistrés.",
+    "La fumée est loin derrière vous.",
     "Une voiture dans le fossé. Le conducteur saigne."
    ],
-   "notes": "« Vous évacuez en voiture, par la route indiquée. La fumée traverse la chaussée, on voit à peine à 50 mètres. Devant vous, une voiture a quitté la route : elle est dans le fossé. Le conducteur est assis à côté, il saigne du front. Derrière la colline, on voit maintenant des flammes. »"
+   "notes": "« Midi. On vous oriente vers le point de rassemblement des sinistrés. Vous y allez en voiture. La fumée est loin derrière vous, le ciel est dégagé. Dans un virage, une voiture a quitté la route : elle est dans le fossé. Le conducteur est assis à côté, il saigne du front. »"
   }
  ],
  "histoire": [
@@ -44,6 +44,7 @@ window.CONTENU = {
    ],
    "c": 1,
    "expl": "On appelle quand même : on ne suppose jamais que c’est fait. 18 sapeurs-pompiers, 112 urgences dans toute l’UE, 15 s’il y a des victimes, 114 pour une personne sourde ou malentendante.",
+   "x": 0,
    "notes": "Question de l’exposé : « Qui appelez-vous ? »\nRéponse attendue : Le 18 (les sapeurs-pompiers, en charge des incendies) ou le 112 (urgences, valable dans toute l’Union européenne). Le 15 s’il y a des victimes à soigner. Le 114 pour une personne sourde ou malentendante (SMS, tchat, visio).\nRelance : « Personne ne bouge : quelqu’un a peut-être déjà appelé ? » → On appelle quand même : on ne suppose jamais que c’est fait. « Et si vous ne pouvez pas parler ? » → le 114."
   },
   {
@@ -57,6 +58,7 @@ window.CONTENU = {
    ],
    "c": 2,
    "expl": "Numéro de téléphone, nature du problème, nombre de victimes, localisation la plus précise possible. Puis je réponds aux questions et je raccroche quand l’opérateur me le dit.",
+   "x": 1,
    "notes": "Question de l’exposé : « Que lui dites-vous ? »\nRéponse attendue : Le numéro de téléphone d’où j’appelle · la nature du problème (une fumée, un feu de forêt, il grossit) · le nombre de victimes s’il y en a · la localisation la plus précise possible (d’où je vois la fumée, dans quelle direction). Puis je réponds aux questions, j’applique les consignes, je raccroche quand l’opérateur me le dit.\nRelance : Formateur B note au tableau en 4 lignes. S’il manque un élément : « Le pompier ne vous voit pas : qu’est-ce qui lui manque pour vous trouver ? » · « Vous raccrochez quand ? »"
   },
   {
@@ -70,6 +72,7 @@ window.CONTENU = {
    ],
    "c": 3,
    "expl": "FR-Alert : sans inscription, sans application, depuis juin 2022. Il faut un téléphone allumé, dans la zone, avec du réseau.",
+   "x": 2,
    "notes": "Question de l’exposé : « C’est quoi, ce message ? »\nRéponse attendue : FR-Alert : une alerte envoyée par les autorités sur tous les téléphones présents dans la zone. Sans inscription, sans application, active depuis juin 2022. Pour la recevoir, le téléphone doit être allumé, dans la zone et avoir du réseau.\nRelance : « Il a fallu vous inscrire ? » → non. « Le téléphone de votre voisin, éteint, il l’a reçu ? » → non : allumé, zone, réseau."
   },
   {
@@ -83,6 +86,21 @@ window.CONTENU = {
    ],
    "c": 1,
    "expl": "Début d’alerte : 3 cycles de 1 min 41 s espacés de 5 s. Fin d’alerte : son continu de 30 s. Autres moyens d’alerte : radio, télé, réseaux sociaux officiels, panneaux à messages, corne de brume près des barrages.",
+   "x": 3,
+   "notes": "Question de l’exposé : « Comment d’autre pourriez-vous être prévenus ? »\nRéponse attendue : La sirène (signal national d’alerte) : on écoute le début d’alerte (3 cycles de 1 min 41 s, espacés de 5 s), la fin d’alerte (son continu de 30 s), l’essai du 1er mercredi du mois à midi (un seul cycle). La corne de brume près des barrages (évacuer). Les médias (radio, télé), les réseaux sociaux officiels (@Beauvau_alerte), les panneaux à messages.\nRelance : « Le mercredi midi, vous entendez quoi ? » → l’essai. « Comment savoir que c’est fini ? » → le son continu de 30 s."
+  },
+  {
+   "ep": 2,
+   "x": 3,
+   "q": "Vous habitez en aval d’un barrage. Une sirène corne de brume retentit. Que faites-vous ?",
+   "r": [
+    "Je me confine chez moi et je calfeutre",
+    "J’attends : c’est l’essai du 1er mercredi du mois",
+    "J’évacue immédiatement",
+    "J’attends les 3 cycles pour être sûr"
+   ],
+   "c": 3,
+   "expl": "Près des barrages, la corne de brume est un signal propre à l’ouvrage : elle demande d’évacuer. Le SNA (3 cycles de 1 min 41 s) incite à se confiner ou à évacuer, selon le message.",
    "notes": "Question de l’exposé : « Comment d’autre pourriez-vous être prévenus ? »\nRéponse attendue : La sirène (signal national d’alerte) : on écoute le début d’alerte (3 cycles de 1 min 41 s, espacés de 5 s), la fin d’alerte (son continu de 30 s), l’essai du 1er mercredi du mois à midi (un seul cycle). La corne de brume près des barrages (évacuer). Les médias (radio, télé), les réseaux sociaux officiels (@Beauvau_alerte), les panneaux à messages.\nRelance : « Le mercredi midi, vous entendez quoi ? » → l’essai. « Comment savoir que c’est fini ? » → le son continu de 30 s."
   },
   {
@@ -96,6 +114,7 @@ window.CONTENU = {
    ],
    "c": 4,
    "expl": "À l’école, ils sont protégés par leurs enseignants. En y allant, je me mets en danger et j’encombre les routes des secours.",
+   "x": 4,
    "notes": "Question de l’exposé : « Vos enfants sont à l’école à côté : vous allez les chercher ? »\nRéponse attendue : Non : ils y sont protégés par leurs enseignants (RTN). En y allant, je me mets en danger et j’encombre les routes des secours.\nRelance : C’est la question qui fait réagir : j’accueille (« c’est le premier réflexe de tout parent »), puis : « Qui s’occupe d’eux à l’école ? »"
   },
   {
@@ -109,6 +128,7 @@ window.CONTENU = {
    ],
    "c": 2,
    "expl": "On laisse les réseaux disponibles pour les secours. Si 6 000 personnes appellent en même temps, le réseau sature.",
+   "x": 5,
    "notes": "Question de l’exposé : « Vous appelez votre famille pour la rassurer ? »\nRéponse attendue : Non, sauf urgence vitale : on laisse les réseaux disponibles pour les secours (RTN).\nRelance : « Si 6 000 personnes appellent en même temps, que devient le réseau ? »"
   },
   {
@@ -122,6 +142,7 @@ window.CONTENU = {
    ],
    "c": 3,
    "expl": "Le kit d’urgence se prépare avant : eau, nourriture, radio et lampe à piles, trousse de secours, médicaments, papiers, double des clés, vêtements, argent, chargeur. Les risques près de chez soi : Géorisques.",
+   "x": 6,
    "notes": "Question de l’exposé : « Vous partez : vous emportez quoi ? »\nRéponse attendue : Le kit d’urgence préparé à l’avance (RTN) : eau, nourriture, radio et lampe à piles, piles, trousse de secours, médicaments, papiers, double des clés, vêtements chauds, argent, chargeur. On le prépare avant, en s’informant des risques près de chez soi (Géorisques).\nRelance : « Vous avez 5 minutes pour faire ce sac : vous y pensez à tout ? » → d’où l’intérêt de le préparer avant."
   },
   {
@@ -135,11 +156,12 @@ window.CONTENU = {
    ],
    "c": 4,
    "expl": "Bâtiment le plus proche, portes et fenêtres fermées, calfeutrées, ventilation et climatisation coupées. Je m’informe et j’attends la fin d’alerte.",
+   "x": 7,
    "notes": "Question de l’exposé : « Et si le message disait « Confinez-vous » ? »\nRéponse attendue : Entrer dans le bâtiment le plus proche, fermer portes et fenêtres, calfeutrer portes, fenêtres et bouches d’aération, couper ventilation et climatisation, s’informer, attendre la fin d’alerte.\nRelance : Rappel court : 1 min. « Qu’est-ce qu’on bloque, et pourquoi ? » → la fumée, les produits toxiques."
   },
   {
    "ep": 3,
-   "q": "Une voiture dans le fossé, dans la fumée. Votre premier geste ?",
+   "q": "Une voiture dans le fossé. Votre premier geste ?",
    "r": [
     "Je protège : je me gare après, feux de détresse, je balise",
     "Je cours vers le conducteur",
@@ -148,20 +170,22 @@ window.CONTENU = {
    ],
    "c": 1,
    "expl": "Protéger : sans me mettre en danger, je supprime ou j’écarte le danger et je délimite la zone largement et visiblement, pour éviter le suraccident.",
-   "notes": "Question de l’exposé : « Vous faites quoi en premier ? »\nRéponse attendue : Protéger : sans me mettre en danger, je supprime ou j’écarte le danger de façon permanente, et je délimite la zone largement et visiblement pour éviter le suraccident (RTN). Concrètement : je me gare après l’accident, feux de détresse, gilet, je fais signaler de chaque côté (mon explication).\nRelance : « La voiture suivante ne vous voit pas dans la fumée : qu’est-ce qui se passe ? » → le suraccident."
+   "x": 8,
+   "notes": "Question de l’exposé : « Vous faites quoi en premier ? »\nRéponse attendue : Protéger : sans me mettre en danger, je supprime ou j’écarte le danger de façon permanente, et je délimite la zone largement et visiblement pour éviter le suraccident (RTN). Concrètement : je me gare après l’accident, feux de détresse, gilet, je fais signaler de chaque côté.\nRelance : « La voiture suivante arrive dans le virage et ne vous voit pas : qu’est-ce qui se passe ? » → le suraccident."
   },
   {
    "ep": 3,
-   "q": "Le feu se rapproche. Le conducteur ne peut pas s’éloigner seul. Que faites-vous ?",
+   "q": "Le moteur prend feu, ça sent l’essence. Le conducteur, sonné, n’arrive pas à s’éloigner seul. Que faites-vous ?",
    "r": [
     "Je le laisse et je pars",
     "J’attends les secours à côté de lui",
     "Je le dégage : danger réel, immédiat, non contrôlable",
-    "Je lui donne à boire"
+    "J’éteins le moteur avec ma bouteille d’eau"
    ],
    "c": 3,
    "expl": "Le dégagement d’urgence est exceptionnel : danger réel, immédiat et non contrôlable, victime qui ne peut pas s’y soustraire, visible et facile à atteindre. Sans me mettre en danger, assez loin.",
-   "notes": "Question de l’exposé : « Le feu se rapproche : vous le laissez là ? »\nRéponse attendue : Dégagement d’urgence, mais exceptionnel : seulement si le danger est réel, immédiat et non contrôlable, que la victime ne peut pas s’y soustraire elle-même, qu’elle est visible, facile à atteindre et que rien ne gêne. Par le chemin le plus sûr, selon mes capacités, assez loin du danger (RTN).\nRelance : « Et s’il marche ? » → il s’éloigne avec vous, pas besoin de le porter. « Et si la voiture est en feu et lui coincé ? » → je ne me mets pas en danger, j’alerte."
+   "x": 9,
+   "notes": "Question de l’exposé : « Le moteur prend feu : vous le laissez là ? »\nRéponse attendue : Dégagement d’urgence, mais exceptionnel : seulement si le danger est réel, immédiat et non contrôlable, que la victime ne peut pas s’y soustraire elle-même, qu’elle est visible, facile à atteindre et que rien ne gêne. Par le chemin le plus sûr, selon mes capacités, assez loin du danger (RTN).\nRelance : « Et s’il marche ? » → il s’éloigne avec vous, pas besoin de le porter. « Et s’il est coincé dans la voiture en feu ? » → je ne me mets pas en danger, j’alerte."
   },
   {
    "ep": 3,
@@ -173,8 +197,9 @@ window.CONTENU = {
     "J’attends qu’il aille mieux"
    ],
    "c": 2,
-   "expl": "Protéger, alerter, secourir. À deux : l’un alerte pendant que l’autre secourt. Je précise que je suis sur la route d’évacuation.",
-   "notes": "Question de l’exposé : « Et ensuite ? »\nRéponse attendue : Alerter (18 ou 112, le message de l’épisode 1, en disant qu’on est sur la route d’évacuation) et secourir (il saigne : on le verra dans le thème des hémorragies). À deux, l’un alerte pendant que l’autre secourt. Si possible, quelqu’un accueille les secours.\nRelance : « Vous êtes deux dans la voiture : qui fait quoi ? »"
+   "expl": "Protéger, alerter, secourir. À deux : l’un alerte pendant que l’autre secourt. Je donne le lieu le plus précis possible : la route, la direction, un repère.",
+   "x": 10,
+   "notes": "Question de l’exposé : « Et ensuite ? »\nRéponse attendue : Alerter (18 ou 112, le message de l’épisode 1, avec le lieu le plus précis possible) et secourir (il saigne : on le verra dans le thème des hémorragies). À deux, l’un alerte pendant que l’autre secourt. Si possible, quelqu’un accueille les secours.\nRelance : « Vous êtes deux dans la voiture : qui fait quoi ? »"
   }
  ],
  "boss": {
@@ -325,7 +350,7 @@ window.CONTENU = {
     "rtn": "Alerte aux populations : confinement"
    },
    {
-    "q": "Une voiture dans le fossé, dans la fumée. Votre premier geste ?",
+    "q": "Une voiture dans le fossé. Votre premier geste ?",
     "r": [
      "Sortir le conducteur",
      "Protéger pour éviter le suraccident",
