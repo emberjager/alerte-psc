@@ -55,6 +55,9 @@ body.tableau:hover { cursor: default; }
 .accueil .titres { max-width: 760px; }
 .accueil h1 { font-family: var(--titre); font-size: 74px; line-height: 1.08; margin: 18px 0 22px; text-shadow: 0 3px 20px rgba(0,0,0,.6); }
 .accueil .sous { font-size: 34px; margin: 0; color: var(--creme); }
+.accueil .logos { display: inline-flex; align-items: center; gap: 28px; margin-top: 40px; background: #fff; border-radius: 16px; padding: 14px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.accueil .logos img { height: 110px; width: auto; display: block; }
+.accueil .logos img + img { height: 76px; }
 .carte-qr { width: 440px; background: rgba(20,20,22,.88); border: 2px solid var(--orange); border-radius: 22px; padding: 26px 30px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
 .qr-titre { font-family: var(--titre); font-size: 28px; color: var(--orange2); margin-bottom: 14px; }
 #qr { background: #fff; border-radius: 12px; padding: 14px; display: inline-block; }

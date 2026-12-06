@@ -112,6 +112,7 @@
           <div class="surtitre">PREMIERS SECOURS CITOYEN · PSC</div>
           <h1>Alerte et protection<br>des populations</h1>
           <p class="sous">Une histoire. La vôtre. Ici, à Brignoles.</p>
+          <div class="logos"><img src="logos/aqua-sauvetage-varois-web.png" alt="Aqua’ Sauvetage Varois"><img src="logos/fnmns-cdf83-web.png" alt="FNMNS, Centre départemental de formation du Var"></div>
         </div>
         <div class="carte-qr">
           <div class="qr-titre">Scannez pour jouer</div>
