@@ -1,7 +1,7 @@
 // Les sons du jeu, fabriqués dans le navigateur (aucun fichier audio).
 // Le navigateur n'autorise le son qu'après une première touche ou un premier clic : Sons.debloquer().
 const Sons = (() => {
-  let ctx = null, muet = false, maitre = null, tonFR = null;
+  let ctx = null, muet = false, maitre = null, tonFR = null, enCours = null;
 
   function debloquer() {
     if (!ctx) {
@@ -36,14 +36,23 @@ const Sons = (() => {
     s.connect(f); f.connect(g); g.connect(maitre); s.start(ctx.currentTime + t0);
   }
 
+  // coupe le signal FR-Alert s'il sonne encore (fondu de 0,3 s pour éviter un clac)
+  function couperAlerte() {
+    if (!enCours) return;
+    const { s, g } = enCours, t = ctx.currentTime; enCours = null;
+    g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.3);
+    try { s.stop(t + 0.35); } catch (e) {}
+  }
+
   return {
-    debloquer,
+    debloquer, couperAlerte,
     basculerMuet() { muet = !muet; return muet; },
     get muet() { return muet; },
     // l'alerte sur les téléphones : le vrai signal si le fichier est chargé, sinon deux tons mêlés par impulsions
     alerte() {
       if (!pret()) return;
-      if (tonFR) { const s = ctx.createBufferSource(); s.buffer = tonFR; s.connect(maitre); s.start(); return; }
+      couperAlerte();
+      if (tonFR) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = tonFR; s.connect(g); g.connect(maitre); s.start(); enCours = { s, g }; s.onended = () => { if (enCours && enCours.s === s) enCours = null; }; return; }
       for (let i = 0; i < 8; i++) { const t = i * 0.5; note('square', 853, t, 0.4, 0.12); note('square', 960, t, 0.4, 0.12); }
     },
     tic() { if (pret()) note('square', 1200, 0, 0.05, 0.08); },

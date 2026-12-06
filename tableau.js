@@ -99,6 +99,7 @@
     stopAnimations(); clearInterval(chrono);
     if (stopRep) { stopRep(); stopRep = null; }
     const st = STEPS[S.idx];
+    Sons.couperAlerte(); // le signal FR-Alert s'arrête dès qu'on change d'écran
     document.body.dataset.etape = st.t;
     bossZone.hidden = true; bossEtat(''); $('#fumees').innerHTML = '';
     majNotes();
