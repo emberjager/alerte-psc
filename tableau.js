@@ -11,10 +11,10 @@
   const STEPS = [{ t: 'accueil' }];
   C.episodes.forEach((e) => {
     STEPS.push({ t: 'episode', e });
-    C.histoire.forEach((q, i) => { if (q.ep === e.ep) STEPS.push({ t: 'question', boss: false, key: 'h' + i, n: i, q: q.q, r: q.r, c: q.c, expl: q.expl, notes: q.notes, duree: 20, image: e.image }); });
+    C.histoire.forEach((q, i) => { if (q.ep === e.ep) STEPS.push({ t: 'question', boss: false, key: 'h' + i, n: i, q: q.q, r: q.r, c: q.c, expl: q.expl, notes: q.notes, duree: 30, image: e.image }); });
   });
   STEPS.push({ t: 'bascule' });
-  C.boss.questions.forEach((q, i) => STEPS.push({ t: 'question', boss: true, key: 'b' + i, n: i, q: q.q, r: q.r, c: q.c, expl: q.rtn, duree: q.t || 20 }));
+  C.boss.questions.forEach((q, i) => STEPS.push({ t: 'question', boss: true, key: 'b' + i, n: i, q: q.q, r: q.r, c: q.c, expl: q.rtn, duree: 30 }));
   STEPS.push({ t: 'victoire' }, { t: 'bilan' }, { t: 'final' });
   const I_BASCULE = STEPS.findIndex((s) => s.t === 'bascule');
 
