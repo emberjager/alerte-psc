@@ -13,15 +13,15 @@ const Sons = (() => {
   }
   const pret = () => ctx && !muet;
 
-  // une note : forme d'onde, fréquence, début (s), durée (s), volume
-  function note(type, f, t0, d, vol = 0.3, fFin) {
+  // une note : forme d'onde, fréquence, début (s), durée (s), volume ; dest = où brancher (par défaut le volume général)
+  function note(type, f, t0, d, vol = 0.3, fFin, dest) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f, ctx.currentTime + t0);
     if (fFin) o.frequency.exponentialRampToValueAtTime(fFin, ctx.currentTime + t0 + d);
     g.gain.setValueAtTime(0, ctx.currentTime + t0);
     g.gain.linearRampToValueAtTime(vol, ctx.currentTime + t0 + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t0 + d);
-    o.connect(g); g.connect(maitre); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + d + 0.05);
+    o.connect(g); g.connect(dest || maitre); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + d + 0.05);
   }
   // un souffle (bruit filtré)
   function bruit(t0, d, vol, filtre, fA, fB) {
@@ -36,24 +36,49 @@ const Sons = (() => {
     s.connect(f); f.connect(g); g.connect(maitre); s.start(ctx.currentTime + t0);
   }
 
-  // coupe le signal FR-Alert s'il sonne encore (fondu de 0,3 s pour éviter un clac)
+  // coupe le signal d'alerte s'il sonne encore (fondu de 0,3 s pour éviter un clac)
+  // tous les sons d'alerte passent par un « bus » qu'on peut fermer d'un coup, y compris les sons fabriqués
   function couperAlerte() {
     if (!enCours) return;
     const { s, g } = enCours, t = ctx.currentTime; enCours = null;
-    g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.3);
-    try { s.stop(t + 0.35); } catch (e) {}
+    g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.3);
+    if (s) try { s.stop(t + 0.35); } catch (e) {}
+    setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 500);
+  }
+  function bus(s, duree) {
+    const g = ctx.createGain(); g.connect(maitre); enCours = { s, g };
+    setTimeout(() => { if (enCours && enCours.g === g) enCours = null; }, duree * 1000 + 200);
+    return g;
+  }
+  // sirène du réseau national d'alerte (raccourcie) : son montant et descendant, 3 cycles séparés de 1 s
+  function sna(g) {
+    for (let c = 0; c < 3; c++) {
+      const t0 = ctx.currentTime + c * 4.5, o = ctx.createOscillator(), v = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t0);
+      o.frequency.linearRampToValueAtTime(620, t0 + 1.7); o.frequency.linearRampToValueAtTime(380, t0 + 2.4);
+      o.frequency.linearRampToValueAtTime(620, t0 + 3); o.frequency.linearRampToValueAtTime(220, t0 + 3.5);
+      v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(0.18, t0 + 0.4); v.gain.setValueAtTime(0.18, t0 + 3.1); v.gain.linearRampToValueAtTime(0, t0 + 3.5);
+      o.connect(v); v.connect(g); o.start(t0); o.stop(t0 + 3.6);
+    }
+  }
+  // corne de brume des barrages : sons graves de 2 s, coupés de 3 s de silence
+  function corne(g) {
+    for (let c = 0; c < 4; c++) { const t = c * 5; note('sawtooth', 110, t, 2.2, 0.22, 0, g); note('sawtooth', 165, t, 2.2, 0.12, 0, g); note('square', 82, t, 2.2, 0.1, 0, g); }
   }
 
   return {
     debloquer, couperAlerte,
     basculerMuet() { muet = !muet; return muet; },
     get muet() { return muet; },
-    // l'alerte sur les téléphones : le vrai signal si le fichier est chargé, sinon deux tons mêlés par impulsions
-    alerte() {
+    // un signal d'alerte : 'fralert' (téléphones), 'sna' (sirène), 'corne' (corne de brume des barrages)
+    alerte(type = 'fralert') {
       if (!pret()) return;
       couperAlerte();
-      if (tonFR) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = tonFR; s.connect(g); g.connect(maitre); s.start(); enCours = { s, g }; s.onended = () => { if (enCours && enCours.s === s) enCours = null; }; return; }
-      for (let i = 0; i < 8; i++) { const t = i * 0.5; note('square', 853, t, 0.4, 0.12); note('square', 960, t, 0.4, 0.12); }
+      if (type === 'sna') return sna(bus(null, 14));
+      if (type === 'corne') return corne(bus(null, 18));
+      if (tonFR) { const s = ctx.createBufferSource(); s.buffer = tonFR; s.connect(bus(s, tonFR.duration)); s.start(); return; }
+      const g = bus(null, 4);
+      for (let i = 0; i < 8; i++) { const t = i * 0.5; note('square', 853, t, 0.4, 0.12, 0, g); note('square', 960, t, 0.4, 0.12, 0, g); }
     },
     tic() { if (pret()) note('square', 1200, 0, 0.05, 0.08); },
     revele() { if (pret()) { note('triangle', 660, 0, 0.25, 0.25); note('triangle', 880, 0.12, 0.35, 0.25); } },
